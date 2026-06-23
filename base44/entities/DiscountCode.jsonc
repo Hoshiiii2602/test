@@ -1,0 +1,47 @@
+{
+  "name": "DiscountCode",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "M\u00e3 gi\u1ea3m gi\u00e1 (vi\u1ebft hoa)"
+    },
+    "discount_type": {
+      "type": "string",
+      "enum": [
+        "percent",
+        "fixed"
+      ],
+      "description": "Lo\u1ea1i gi\u1ea3m gi\u00e1: % ho\u1eb7c VN\u0110 c\u1ed1 \u0111\u1ecbnh"
+    },
+    "discount_value": {
+      "type": "number",
+      "description": "Gi\u00e1 tr\u1ecb gi\u1ea3m (% ho\u1eb7c VN\u0110)"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date",
+      "description": "Ng\u00e0y h\u1ebft h\u1ea1n"
+    },
+    "usage_limit": {
+      "type": "number",
+      "description": "S\u1ed1 l\u1ea7n s\u1eed d\u1ee5ng t\u1ed1i \u0111a (0 = kh\u00f4ng gi\u1edbi h\u1ea1n)",
+      "default": 0
+    },
+    "usage_count": {
+      "type": "number",
+      "description": "S\u1ed1 l\u1ea7n \u0111\u00e3 s\u1eed d\u1ee5ng",
+      "default": 0
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "code",
+    "discount_type",
+    "discount_value",
+    "expires_at"
+  ]
+}

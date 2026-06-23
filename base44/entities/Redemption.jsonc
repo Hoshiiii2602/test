@@ -1,0 +1,36 @@
+{
+  "name": "Redemption",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID ng\u01b0\u1eddi d\u00f9ng"
+    },
+    "reward_id": {
+      "type": "string",
+      "description": "ID ph\u1ea7n th\u01b0\u1edfng"
+    },
+    "reward_name": {
+      "type": "string",
+      "description": "T\u00ean ph\u1ea7n th\u01b0\u1edfng"
+    },
+    "points_spent": {
+      "type": "number",
+      "description": "S\u1ed1 \u0111i\u1ec3m \u0111\u00e3 chi"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "cancelled"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "user_id",
+    "reward_id",
+    "points_spent"
+  ]
+}

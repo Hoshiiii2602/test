@@ -1,0 +1,38 @@
+{
+  "name": "VendingApiConfig",
+  "type": "object",
+  "properties": {
+    "singleton_key": {
+      "type": "string",
+      "default": "main",
+      "description": "Always 'main'"
+    },
+    "ipos_gateway_url": {
+      "type": "string",
+      "description": "iPOS API Gateway URL"
+    },
+    "ipos_access_token": {
+      "type": "string",
+      "description": "iPOS Access Token"
+    },
+    "dealer_app_api_key": {
+      "type": "string",
+      "description": "API Key c\u1ee7a App \u0110\u1ea1i l\u00fd \u0111\u1ec3 truy c\u1eadp tr\u1ef1c ti\u1ebfp database"
+    },
+    "vietqr_client_id": {
+      "type": "string",
+      "description": "VietQR / PayOS Client ID"
+    },
+    "vietqr_api_key": {
+      "type": "string",
+      "description": "VietQR / PayOS API Key"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "singleton_key"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "customer",
+        "ctv",
+        "staff",
+        "manager",
+        "store_manager",
+        "admin"
+      ],
+      "default": "customer",
+      "description": "Vai tr\u00f2: Kh\u00e1ch h\u00e0ng / CTV / Nh\u00e2n vi\u00ean / Qu\u1ea3n l\u00fd / Qu\u1ea3n l\u00fd c\u1eeda h\u00e0ng / Admin"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "birthday": {
+      "type": "string",
+      "format": "date"
+    },
+    "address": {
+      "type": "string"
+    },
+    "points": {
+      "type": "number",
+      "default": 0
+    },
+    "total_points_earned": {
+      "type": "number",
+      "default": 0
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "dong",
+        "bac",
+        "vang",
+        "kim_cuong"
+      ],
+      "default": "dong"
+    },
+    "avatar_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "phone",
+    "birthday",
+    "address",
+    "avatar_url"
+  ]
+}

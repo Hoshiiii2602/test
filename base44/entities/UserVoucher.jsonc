@@ -1,0 +1,60 @@
+{
+  "name": "UserVoucher",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "description": "Unique voucher code e.g. SNM-A3K9P2"
+    },
+    "name": {
+      "type": "string"
+    },
+    "discount_type": {
+      "type": "string",
+      "enum": [
+        "percent",
+        "fixed"
+      ],
+      "default": "fixed"
+    },
+    "discount_value": {
+      "type": "number"
+    },
+    "min_order_value": {
+      "type": "number",
+      "default": 0
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "used",
+        "expired"
+      ],
+      "default": "active"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "redeemed",
+        "gifted",
+        "system"
+      ],
+      "default": "redeemed"
+    }
+  },
+  "required": [
+    "user_id",
+    "code",
+    "name",
+    "discount_type",
+    "discount_value"
+  ]
+}

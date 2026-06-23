@@ -1,0 +1,30 @@
+{
+  "name": "SavedAddress",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "T\u00ean ng\u01b0\u1eddi nh\u1eadn"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string",
+      "description": "\u0110\u1ecba ch\u1ec9 \u0111\u1ea7y \u0111\u1ee7"
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "name",
+    "phone",
+    "address"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Event",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "bg_color": {
+      "type": "string"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string"
+    },
+    "participation_reward_points": {
+      "type": "number",
+      "default": 0
+    },
+    "how_to_participate": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "voting_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Cho ph\u00e9p b\u00ecnh ch\u1ecdn"
+    },
+    "vote_reward_points": {
+      "type": "number",
+      "default": 10,
+      "description": "\u0110i\u1ec3m th\u01b0\u1edfng m\u1ed7i l\u1ea7n b\u00ecnh ch\u1ecdn"
+    }
+  },
+  "required": [
+    "name",
+    "start_date",
+    "end_date"
+  ]
+}

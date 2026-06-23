@@ -1,0 +1,58 @@
+{
+  "name": "Article",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Ti\u00eau \u0111\u1ec1 b\u00e0i vi\u1ebft"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Tin t\u1ee9c Saynama",
+        "Chocolate & S\u1ee9c kh\u1ecfe",
+        "C\u00f4ng th\u1ee9c & \u1ea8m th\u1ef1c",
+        "S\u1ef1 ki\u1ec7n"
+      ],
+      "description": "Danh m\u1ee5c"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "\u1ea2nh \u0111\u1ea1i di\u1ec7n"
+    },
+    "short_description": {
+      "type": "string",
+      "description": "M\u00f4 t\u1ea3 ng\u1eafn (2 d\u00f2ng)"
+    },
+    "content": {
+      "type": "string",
+      "description": "N\u1ed9i dung b\u00e0i vi\u1ebft (rich text / HTML)"
+    },
+    "author": {
+      "type": "string",
+      "default": "Saynama Team",
+      "description": "T\u00e1c gi\u1ea3"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "default": "draft",
+      "description": "Tr\u1ea1ng th\u00e1i"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Ng\u00e0y \u0111\u0103ng"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "content",
+    "author",
+    "status"
+  ]
+}

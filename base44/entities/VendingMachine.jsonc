@@ -1,0 +1,47 @@
+{
+  "name": "VendingMachine",
+  "type": "object",
+  "properties": {
+    "machine_name": {
+      "type": "string",
+      "description": "T\u00ean m\u00e1y b\u00e1n h\u00e0ng"
+    },
+    "address": {
+      "type": "string",
+      "description": "\u0110\u1ecba ch\u1ec9 m\u00e1y"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "pos_id": {
+      "type": "string",
+      "description": "M\u00e3 \u0111\u1ecbnh danh thi\u1ebft b\u1ecb iPOS"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "payment": {
+      "type": "object",
+      "properties": {
+        "bank_code": {
+          "type": "string",
+          "description": "M\u00e3 ng\u00e2n h\u00e0ng VietQR, vd: 970436"
+        },
+        "bank_account_number": {
+          "type": "string"
+        },
+        "bank_account_name": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "machine_name",
+    "address"
+  ]
+}

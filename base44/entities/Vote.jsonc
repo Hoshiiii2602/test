@@ -1,0 +1,29 @@
+{
+  "name": "Vote",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "voter_id": {
+      "type": "string"
+    },
+    "winner_entry_id": {
+      "type": "string"
+    },
+    "loser_entry_id": {
+      "type": "string"
+    },
+    "pair_key": {
+      "type": "string",
+      "description": "sorted entry IDs joined by _ to prevent duplicate pairs"
+    }
+  },
+  "required": [
+    "event_id",
+    "voter_id",
+    "winner_entry_id",
+    "loser_entry_id",
+    "pair_key"
+  ]
+}

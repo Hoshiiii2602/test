@@ -1,0 +1,129 @@
+{
+  "name": "GiftOrder",
+  "type": "object",
+  "properties": {
+    "order_code": {
+      "type": "string"
+    },
+    "sender_id": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "recipient_name": {
+      "type": "string"
+    },
+    "recipient_phone": {
+      "type": "string"
+    },
+    "recipient_address": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "voice_message_url": {
+      "type": "string",
+      "description": "URL of recorded voice message (webm audio)"
+    },
+    "song_title": {
+      "type": "string"
+    },
+    "song_url": {
+      "type": "string"
+    },
+    "gift_page_url": {
+      "type": "string",
+      "description": "bolt.host URL with params for gift card"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "subtotal": {
+      "type": "number"
+    },
+    "shipping_fee": {
+      "type": "number",
+      "default": 30000
+    },
+    "points_used": {
+      "type": "number",
+      "default": 0
+    },
+    "points_discount": {
+      "type": "number",
+      "default": 0
+    },
+    "total": {
+      "type": "number"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "cod",
+        "bank_transfer"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "preparing",
+        "shipping",
+        "delivered",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "status_updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "updated_by": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "order_code",
+    "sender_id",
+    "recipient_name",
+    "recipient_phone",
+    "recipient_address",
+    "items",
+    "total",
+    "payment_method"
+  ]
+}

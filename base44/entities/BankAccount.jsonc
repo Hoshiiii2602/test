@@ -1,0 +1,44 @@
+{
+  "name": "BankAccount",
+  "type": "object",
+  "properties": {
+    "bank_name": {
+      "type": "string"
+    },
+    "bank_id": {
+      "type": "string",
+      "description": "VietQR bank code, e.g. 970436"
+    },
+    "account_number": {
+      "type": "string"
+    },
+    "account_name": {
+      "type": "string",
+      "description": "ALL CAPS"
+    },
+    "branch": {
+      "type": "string"
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    },
+    "show_vietqr": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "URL of bank logo uploaded via UploadFile"
+    }
+  },
+  "required": [
+    "bank_name",
+    "account_number",
+    "account_name"
+  ]
+}

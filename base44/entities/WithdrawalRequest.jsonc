@@ -1,0 +1,54 @@
+{
+  "name": "WithdrawalRequest",
+  "type": "object",
+  "properties": {
+    "affiliate_id": {
+      "type": "string"
+    },
+    "affiliate_code": {
+      "type": "string"
+    },
+    "affiliate_name": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "bank_name": {
+      "type": "string"
+    },
+    "account_number": {
+      "type": "string"
+    },
+    "account_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "paid_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "affiliate_id",
+    "amount",
+    "bank_name",
+    "account_number",
+    "account_name"
+  ]
+}

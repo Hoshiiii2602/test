@@ -1,0 +1,60 @@
+{
+  "name": "Affiliate",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "social_link": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "description": "Unique affiliate code e.g. SAYNAMA-DANH01"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "paused"
+      ],
+      "default": "pending"
+    },
+    "applied_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "total_orders": {
+      "type": "number",
+      "default": 0
+    },
+    "total_commission": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "user_id",
+    "phone",
+    "social_link",
+    "reason"
+  ]
+}

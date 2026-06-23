@@ -1,0 +1,39 @@
+{
+  "name": "ReferralCode",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID ng\u01b0\u1eddi d\u00f9ng s\u1edf h\u1eefu m\u00e3"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "description": "M\u00e3 gi\u1edbi thi\u1ec7u duy nh\u1ea5t, VD: SNM-ABCD12"
+    },
+    "referred_by_code": {
+      "type": "string",
+      "description": "M\u00e3 ng\u01b0\u1eddi \u0111\u00e3 gi\u1edbi thi\u1ec7u user n\u00e0y (n\u1ebfu c\u00f3)"
+    },
+    "referred_by_user_id": {
+      "type": "string"
+    },
+    "referred_by_name": {
+      "type": "string"
+    },
+    "total_referrals": {
+      "type": "number",
+      "default": 0,
+      "description": "S\u1ed1 ng\u01b0\u1eddi \u0111\u00e3 d\u00f9ng m\u00e3 n\u00e0y"
+    }
+  },
+  "required": [
+    "user_id",
+    "code"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "name": "AppSettings",
+  "type": "object",
+  "properties": {
+    "logo_url": {
+      "type": "string",
+      "description": "URL of uploaded logo"
+    },
+    "app_name": {
+      "type": "string",
+      "default": "SAYNAMA"
+    },
+    "singleton_key": {
+      "type": "string",
+      "default": "main",
+      "description": "Always 'main'"
+    },
+    "theme": {
+      "type": "object",
+      "description": "Legacy theme (deprecated)"
+    },
+    "ui_theme": {
+      "type": "object",
+      "description": "Active UI theme \u2014 m\u00e0u s\u1eafc to\u00e0n app",
+      "properties": {
+        "app_bg": {
+          "type": "string"
+        },
+        "card_bg": {
+          "type": "string"
+        },
+        "border_color": {
+          "type": "string"
+        },
+        "surface_color": {
+          "type": "string"
+        },
+        "nav_bg": {
+          "type": "string"
+        },
+        "nav_active_color": {
+          "type": "string"
+        },
+        "nav_dot_color": {
+          "type": "string"
+        },
+        "text_primary": {
+          "type": "string"
+        },
+        "text_secondary": {
+          "type": "string"
+        },
+        "text_eyebrow": {
+          "type": "string"
+        },
+        "gold_color": {
+          "type": "string"
+        },
+        "btn_primary_bg": {
+          "type": "string"
+        },
+        "btn_primary_text": {
+          "type": "string"
+        },
+        "product_price": {
+          "type": "string"
+        },
+        "product_border": {
+          "type": "string"
+        },
+        "accent_color": {
+          "type": "string"
+        },
+        "profile_header_end": {
+          "type": "string"
+        },
+        "member_card_start": {
+          "type": "string"
+        },
+        "member_card_end": {
+          "type": "string"
+        },
+        "member_card_bg_dong": {
+          "type": "string",
+          "description": "\u1ea2nh n\u1ec1n th\u1ebb h\u1ea1ng \u0110\u1ed3ng"
+        },
+        "member_card_bg_bac": {
+          "type": "string",
+          "description": "\u1ea2nh n\u1ec1n th\u1ebb h\u1ea1ng B\u1ea1c"
+        },
+        "member_card_bg_vang": {
+          "type": "string",
+          "description": "\u1ea2nh n\u1ec1n th\u1ebb h\u1ea1ng V\u00e0ng"
+        },
+        "member_card_bg_kim_cuong": {
+          "type": "string",
+          "description": "\u1ea2nh n\u1ec1n th\u1ebb h\u1ea1ng Kim C\u01b0\u01a1ng"
+        }
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "singleton_key"
+  ]
+}

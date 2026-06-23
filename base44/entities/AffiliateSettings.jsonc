@@ -1,0 +1,26 @@
+{
+  "name": "AffiliateSettings",
+  "type": "object",
+  "properties": {
+    "customer_discount_rate": {
+      "type": "number",
+      "default": 10,
+      "description": "% discount for customer using CTV code"
+    },
+    "commission_rate": {
+      "type": "number",
+      "default": 5,
+      "description": "% commission earned by CTV per order"
+    },
+    "singleton_key": {
+      "type": "string",
+      "default": "main",
+      "description": "Always 'main' \u2014 single settings record"
+    }
+  },
+  "required": [
+    "customer_discount_rate",
+    "commission_rate",
+    "singleton_key"
+  ]
+}

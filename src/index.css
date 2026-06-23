@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --background: 33 50% 96%;
+    --foreground: 20 60% 10%;
+    --card: 36 60% 97%;
+    --card-foreground: 20 60% 10%;
+    --popover: 36 60% 97%;
+    --popover-foreground: 20 60% 10%;
+    --primary: 20 95% 12%;
+    --primary-foreground: 36 60% 97%;
+    --secondary: 30 62% 47%;
+    --secondary-foreground: 36 60% 97%;
+    --muted: 33 30% 92%;
+    --muted-foreground: 20 20% 45%;
+    --accent: 40 78% 60%;
+    --accent-foreground: 20 60% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 25% 85%;
+    --input: 30 25% 85%;
+    --ring: 30 62% 47%;
+    --chart-1: 30 62% 47%;
+    --chart-2: 40 78% 60%;
+    --chart-3: 20 95% 12%;
+    --chart-4: 33 50% 80%;
+    --chart-5: 20 40% 30%;
+    --radius: 0.75rem;
+    --sidebar-background: 20 95% 12%;
+    --sidebar-foreground: 36 60% 97%;
+    --sidebar-primary: 30 62% 47%;
+    --sidebar-primary-foreground: 36 60% 97%;
+    --sidebar-accent: 20 60% 18%;
+    --sidebar-accent-foreground: 36 60% 97%;
+    --sidebar-border: 20 40% 20%;
+    --sidebar-ring: 30 62% 47%;
+  }
+
+  .dark {
+    --background: 20 40% 6%;
+    --foreground: 36 60% 95%;
+    --card: 20 35% 10%;
+    --card-foreground: 36 60% 95%;
+    --popover: 20 35% 10%;
+    --popover-foreground: 36 60% 95%;
+    --primary: 30 62% 47%;
+    --primary-foreground: 20 40% 6%;
+    --secondary: 40 78% 60%;
+    --secondary-foreground: 20 40% 6%;
+    --muted: 20 25% 15%;
+    --muted-foreground: 33 20% 55%;
+    --accent: 40 78% 60%;
+    --accent-foreground: 20 40% 6%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 20 20% 18%;
+    --input: 20 20% 18%;
+    --ring: 30 62% 47%;
+    --chart-1: 30 62% 47%;
+    --chart-2: 40 78% 60%;
+    --chart-3: 36 60% 95%;
+    --chart-4: 20 25% 30%;
+    --chart-5: 33 50% 70%;
+    --sidebar-background: 20 40% 6%;
+    --sidebar-foreground: 36 60% 95%;
+    --sidebar-primary: 30 62% 47%;
+    --sidebar-primary-foreground: 20 40% 6%;
+    --sidebar-accent: 20 25% 15%;
+    --sidebar-accent-foreground: 36 60% 95%;
+    --sidebar-border: 20 20% 18%;
+    --sidebar-ring: 30 62% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+/* ===== GLOBAL PREMIUM ANIMATIONS ===== */
+
+/* Page enter animation */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.page-enter {
+  animation: pageEnter 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Button press: apply active:scale-95 via utility — also add bounce */
+@keyframes btnBounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.95); }
+  70%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.btn-bounce:active { animation: btnBounce 0.3s ease; }
+
+/* Card shimmer sweep on membership card */
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+.card-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255,255,255,0.18) 50%,
+    transparent 65%
+  );
+  animation: shimmerSweep 3s ease-in-out 1s infinite;
+  border-radius: inherit;
+}
+.card-shimmer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Floating chocolate particles */
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.12; }
+  50%  { opacity: 0.2; }
+  100% { transform: translateY(-120px) rotate(15deg); opacity: 0; }
+}
+
+/* Tier badge soft pulse glow */
+@keyframes tierPulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--glow, rgba(205,127,50,0.4)); }
+  50%       { box-shadow: 0 0 12px 4px var(--glow, rgba(205,127,50,0.4)); }
+}
+.tier-badge-pulse {
+  animation: tierPulse 2.5s ease-in-out infinite;
+}
+
+/* Diamond prismatic border */
+@keyframes prismRotate {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+.diamond-border {
+  border: 2px solid transparent;
+  background: linear-gradient(#0D0D1A, #16213E) padding-box,
+              linear-gradient(135deg, #ff6ec7, #ffe700, #00c3ff, #a259ff, #ff6ec7) border-box;
+  animation: prismRotate 4s linear infinite;
+  border-radius: 1rem;
+}
+
+/* Staggered fade-up for cards */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.stagger-item {
+  animation: fadeUp 0.4s ease both;
+}
+.stagger-item:nth-child(1) { animation-delay: 0ms; }
+.stagger-item:nth-child(2) { animation-delay: 60ms; }
+.stagger-item:nth-child(3) { animation-delay: 120ms; }
+.stagger-item:nth-child(4) { animation-delay: 180ms; }
+.stagger-item:nth-child(5) { animation-delay: 240ms; }
+.stagger-item:nth-child(6) { animation-delay: 300ms; }
+.stagger-item:nth-child(7) { animation-delay: 360ms; }
+.stagger-item:nth-child(8) { animation-delay: 420ms; }
+
+/* Shimmer gradient for loading skeletons (warm cream) */
+@keyframes skeletonShimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton-warm {
+  background: linear-gradient(90deg, hsl(33 30% 90%) 25%, hsl(36 50% 95%) 50%, hsl(33 30% 90%) 75%);
+  background-size: 800px 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+}
+
+/* Gradient shimmer on action buttons */
+@keyframes btnShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.btn-shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255,255,255,0.25) 50%,
+    transparent 60%
+  ) no-repeat;
+  background-size: 200% 100%;
+  animation: btnShimmer 2.5s linear infinite;
+}
+
+/* Floating "+X điểm" animation */
+@keyframes floatPoints {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.3); }
+}
+.float-points {
+  animation: floatPoints 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  pointer-events: none;
+  position: absolute;
+  font-weight: 700;
+  color: #FFD700;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Animated checkmark draw */
+@keyframes drawCheck {
+  from { stroke-dashoffset: 50; }
+  to   { stroke-dashoffset: 0; }
+}
+.check-draw {
+  stroke-dasharray: 50;
+  animation: drawCheck 0.5s ease forwards 0.1s;
+}
+
+/* Shake on error */
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+.input-shake {
+  animation: inputShake 0.4s ease;
+}
+
+/* Fly to cart animation */
+@keyframes flyToCart {
+  0%   { transform: scale(1) translate(0,0); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: scale(0.3) translate(120px, -220px); opacity: 0; }
+}
+
+/* Cart badge bounce */
+@keyframes cartBadgeBounce {
+  0%, 100% { transform: scale(1); }
+  30%       { transform: scale(1.5); }
+  60%       { transform: scale(0.9); }
+}
+.cart-badge-bounce {
+  animation: cartBadgeBounce 0.4s ease;
+}
+
+/* Voting card animations */
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-40px) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(40px) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+.vote-card-left  { animation: slideFromLeft  0.35s cubic-bezier(0.25,0.46,0.45,0.94); }
+.vote-card-right { animation: slideFromRight 0.35s cubic-bezier(0.25,0.46,0.45,0.94); }
+
+@keyframes voteWin {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,215,0,0); }
+  50%  { transform: scale(1.06); box-shadow: 0 0 24px 8px rgba(255,215,0,0.5); }
+  100% { transform: scale(1); }
+}
+@keyframes voteLose {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.88); opacity: 0.3; }
+}
+.vote-win  { animation: voteWin  0.4s ease forwards; }
+.vote-lose { animation: voteLose 0.4s ease forwards; }
+
+/* Flip clock numbers */
+@keyframes flipDown {
+  0%   { transform: rotateX(0deg); }
+  50%  { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0deg); }
+}
+.flip-digit {
+  display: inline-block;
+  animation: flipDown 0.5s ease;
+  transform-origin: center bottom;
+}
+
+/* Dark mode — overrides the root variables */
+html.dark {
+  --background: 20 60% 7%;
+  --foreground: 36 60% 95%;
+  --card: 20 45% 11%;
+  --card-foreground: 36 60% 95%;
+  --popover: 20 45% 11%;
+  --popover-foreground: 36 60% 95%;
+  --primary: 30 62% 47%;
+  --primary-foreground: 36 60% 97%;
+  --secondary: 30 62% 47%;
+  --secondary-foreground: 36 60% 97%;
+  --muted: 20 30% 16%;
+  --muted-foreground: 33 20% 55%;
+  --accent: 40 78% 60%;
+  --accent-foreground: 20 40% 6%;
+  --border: 20 25% 20%;
+  --input: 20 25% 20%;
+  --ring: 30 62% 47%;
+}
+
+/* Hide scrollbar for horizontal scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Leaderboard top-3 crown pulse */
+@keyframes crownPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-3px) scale(1.15); }
+}
+.crown-animate { animation: crownPulse 1.5s ease-in-out infinite; }

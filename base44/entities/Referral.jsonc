@@ -1,0 +1,29 @@
+{
+  "name": "Referral",
+  "type": "object",
+  "properties": {
+    "referrer_id": {
+      "type": "string",
+      "description": "ID ng\u01b0\u1eddi gi\u1edbi thi\u1ec7u"
+    },
+    "referred_id": {
+      "type": "string",
+      "description": "ID ng\u01b0\u1eddi \u0111\u01b0\u1ee3c gi\u1edbi thi\u1ec7u"
+    },
+    "referrer_email": {
+      "type": "string"
+    },
+    "referred_email": {
+      "type": "string"
+    },
+    "bonus_given": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0110\u00e3 trao th\u01b0\u1edfng ch\u01b0a"
+    }
+  },
+  "required": [
+    "referrer_id",
+    "referred_id"
+  ]
+}

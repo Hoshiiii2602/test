@@ -1,0 +1,31 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "link_event_id": {
+      "type": "string",
+      "description": "Optional event ID to link to"
+    },
+    "is_read_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of user IDs who have read this notification",
+      "default": []
+    }
+  },
+  "required": [
+    "title",
+    "content"
+  ]
+}

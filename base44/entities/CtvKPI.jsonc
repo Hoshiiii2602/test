@@ -1,0 +1,45 @@
+{
+  "name": "CtvKPI",
+  "type": "object",
+  "properties": {
+    "ctv_user_id": {
+      "type": "string"
+    },
+    "ctv_name": {
+      "type": "string"
+    },
+    "ctv_code": {
+      "type": "string"
+    },
+    "month": {
+      "type": "number",
+      "description": "1-12"
+    },
+    "year": {
+      "type": "number"
+    },
+    "target_orders": {
+      "type": "number",
+      "default": 0
+    },
+    "target_revenue": {
+      "type": "number",
+      "default": 0
+    },
+    "target_commission": {
+      "type": "number",
+      "default": 0
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ctv_user_id",
+    "month",
+    "year"
+  ]
+}

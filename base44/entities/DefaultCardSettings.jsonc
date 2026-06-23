@@ -1,0 +1,34 @@
+{
+  "name": "DefaultCardSettings",
+  "type": "object",
+  "properties": {
+    "personal_message": {
+      "type": "string",
+      "description": "Default message shown on personal order cards"
+    },
+    "default_song_id": {
+      "type": "string",
+      "description": "YouTube video ID of the default song"
+    },
+    "default_song_title": {
+      "type": "string"
+    },
+    "default_song_artist": {
+      "type": "string"
+    },
+    "default_song_thumbnail": {
+      "type": "string"
+    },
+    "singleton_key": {
+      "type": "string",
+      "default": "main",
+      "description": "Always 'main' \u2014 single settings record"
+    },
+    "updated_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "singleton_key"
+  ]
+}

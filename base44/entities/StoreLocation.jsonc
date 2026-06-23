@@ -1,0 +1,47 @@
+{
+  "name": "StoreLocation",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "T\u00ean chi nh\u00e1nh"
+    },
+    "address": {
+      "type": "string",
+      "description": "\u0110\u1ecba ch\u1ec9 \u0111\u1ea7y \u0111\u1ee7 (d\u00f9ng \u0111\u1ec3 t\u1ea1o link ch\u1ec9 \u0111\u01b0\u1eddng)"
+    },
+    "phone": {
+      "type": "string",
+      "description": "S\u1ed1 \u0111i\u1ec7n tho\u1ea1i"
+    },
+    "hours": {
+      "type": "string",
+      "description": "Gi\u1edd m\u1edf c\u1eeda, vd: T2\u2013CN: 8:00 \u2013 22:00"
+    },
+    "description": {
+      "type": "string",
+      "description": "M\u00f4 t\u1ea3 ng\u1eafn"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "V\u0129 \u0111\u1ed9 (latitude)"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Kinh \u0111\u1ed9 (longitude)"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "\u1ea2nh c\u1eeda h\u00e0ng"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "\u0110ang ho\u1ea1t \u0111\u1ed9ng"
+    }
+  },
+  "required": [
+    "name",
+    "address"
+  ]
+}

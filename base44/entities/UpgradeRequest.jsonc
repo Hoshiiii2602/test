@@ -1,0 +1,49 @@
+{
+  "name": "UpgradeRequest",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "current_role": {
+      "type": "string"
+    },
+    "requested_role": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reject_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "current_role",
+    "requested_role",
+    "reason"
+  ]
+}

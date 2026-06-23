@@ -1,0 +1,34 @@
+{
+  "name": "GiftCard",
+  "type": "object",
+  "properties": {
+    "sender_name": {
+      "type": "string"
+    },
+    "recipient_name": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "song_video_id": {
+      "type": "string"
+    },
+    "song_title": {
+      "type": "string"
+    },
+    "song_artist": {
+      "type": "string"
+    },
+    "voice_url": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "permissions": {
+    "read": "public",
+    "create": "authenticated",
+    "update": "authenticated",
+    "delete": "authenticated"
+  }
+}

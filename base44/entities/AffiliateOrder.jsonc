@@ -1,0 +1,49 @@
+{
+  "name": "AffiliateOrder",
+  "type": "object",
+  "properties": {
+    "affiliate_id": {
+      "type": "string"
+    },
+    "affiliate_code": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "order_code": {
+      "type": "string"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "customer_name": {
+      "type": "string"
+    },
+    "order_value": {
+      "type": "number"
+    },
+    "commission_amount": {
+      "type": "number"
+    },
+    "commission_rate": {
+      "type": "number",
+      "description": "Rate at time of order, e.g. 5"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "affiliate_id",
+    "affiliate_code",
+    "order_id",
+    "order_value",
+    "commission_amount"
+  ]
+}

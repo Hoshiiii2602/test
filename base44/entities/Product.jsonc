@@ -1,0 +1,76 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "\u1ea2nh thumbnail 400\u00d7400px hi\u1ec3n th\u1ecb tr\u00ean l\u01b0\u1edbi s\u1ea3n ph\u1ea9m"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "extra_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "\u1ea2nh ph\u1ee5 (t\u1ed1i \u0111a 4)"
+    },
+    "price": {
+      "type": "number",
+      "description": "Price in VND"
+    },
+    "stock": {
+      "type": "number",
+      "default": 999
+    },
+    "category": {
+      "type": "string",
+      "description": "Danh m\u1ee5c s\u1ea3n ph\u1ea9m"
+    },
+    "description": {
+      "type": "string"
+    },
+    "ingredients": {
+      "type": "string",
+      "description": "Th\u00e0nh ph\u1ea7n"
+    },
+    "weight": {
+      "type": "string",
+      "description": "Kh\u1ed1i l\u01b0\u1ee3ng"
+    },
+    "dimensions": {
+      "type": "string",
+      "description": "K\u00edch th\u01b0\u1edbc h\u1ed9p"
+    },
+    "shelf_life": {
+      "type": "string",
+      "description": "H\u1ea1n s\u1eed d\u1ee5ng"
+    },
+    "storage": {
+      "type": "string",
+      "description": "B\u1ea3o qu\u1ea3n"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "out_of_stock",
+        "hidden"
+      ],
+      "default": "active",
+      "description": "\u0110ang b\u00e1n / H\u1ebft h\u00e0ng / \u1ea8n"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "price"
+  ]
+}
